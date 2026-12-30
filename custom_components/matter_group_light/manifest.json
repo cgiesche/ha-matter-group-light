@@ -1,11 +1,13 @@
 {
   "domain": "matter_group_light",
   "name": "Matter Group Light",
-  "codeowners": [],
+  "codeowners": ["@cgiesche"],
   "config_flow": true,
   "dependencies": ["matter"],
+  "documentation": "https://github.com/cgiesche/ha-matter-group-light",
   "integration_type": "helper",
   "iot_class": "local_push",
+  "issue_tracker": "https://github.com/cgiesche/ha-matter-group-light/issues",
   "requirements": [],
-  "version": "2.0.0"
+  "version": "2.0.1"
 }

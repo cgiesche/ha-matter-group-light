@@ -10,11 +10,10 @@ import asyncio
 import socket
 import time
 
-import ifaddr
-
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.storage import Store
 from homeassistant.util.hass_dict import HassKey
+import ifaddr
 
 from . import protocol
 from .const import DOMAIN

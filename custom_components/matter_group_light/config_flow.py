@@ -5,12 +5,13 @@ from __future__ import annotations
 import asyncio
 from typing import Any
 
-import ifaddr
-
 from homeassistant.config_entries import ConfigEntry, ConfigFlow, ConfigFlowResult, OptionsFlow
 from homeassistant.const import CONF_NAME
 from homeassistant.core import callback
 from homeassistant.helpers import entity_registry as er, selector
+from homeassistant.helpers.translation import async_get_translations
+import ifaddr
+import probatio as vol
 
 from . import group_of, matter_client
 from .const import (
@@ -28,11 +29,6 @@ from .const import (
 from .members import Member, cached_attribute, dump_members, entities_of, load_members, member_of
 from .provision import Group, ProvisionError, async_sync, new_group
 
-try:
-    import probatio as vol
-except ImportError:  # Home Assistant versions that still use voluptuous
-    import voluptuous as vol
-
 CLUSTER_GROUPS = 4
 
 LIGHTS_SELECTOR = selector.EntitySelector(
@@ -40,19 +36,6 @@ LIGHTS_SELECTOR = selector.EntitySelector(
         filter=selector.EntityFilterSelectorConfig(integration="matter", domain="light"), multiple=True
     )
 )
-
-REASONS = {
-    "de": {
-        "no_free_slot": "kein freier Gruppenplatz, bitte dort eine andere Gruppe entfernen",
-        "offline": "nicht erreichbar",
-        "unexpected": "unerwartete Antwort, Details im Protokoll",
-    },
-    "en": {
-        "no_free_slot": "no free group slot, please remove another group from it",
-        "offline": "not reachable",
-        "unexpected": "unexpected answer, see the log for details",
-    },
-}
 
 
 class _SetUpLights:
@@ -90,7 +73,7 @@ class _SetUpLights:
 
     async def async_step_failed(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         """Some lights failed: try again or go on."""
-        reasons = REASONS["de" if self.hass.config.language.startswith("de") else "en"]
+        texts = await async_get_translations(self.hass, self.hass.config.language, "exceptions", {DOMAIN})
         entities = entities_of(self.hass, self._wanted | set(self._held))
         lines = []
         for node_id, error in sorted(self._errors.items()):
@@ -99,7 +82,8 @@ class _SetUpLights:
                 for (node, _), e in sorted(entities.items())
                 if node == node_id
             ]
-            lines.append(f"- {', '.join(names) or f'Matter {node_id}'}: {reasons[error.reason]}")
+            reason = texts[f"component.{DOMAIN}.exceptions.{error.reason}.message"]
+            lines.append(f"- {', '.join(names) or f'Matter {node_id}'}: {reason}")
         options = ["retry"]
         if self._held & self._wanted:
             options.append("finish")

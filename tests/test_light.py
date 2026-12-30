@@ -2,10 +2,9 @@
 
 import asyncio
 
-from homeassistant.core import callback
 from homeassistant.helpers import entity_registry as er
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry, async_mock_service
+from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.matter_group_light import light, protocol as p, sender
 from custom_components.matter_group_light.const import DOMAIN
@@ -184,7 +183,7 @@ async def test_no_network_falls_back(hass, client, monkeypatch):
 
 
 async def test_unavailable_lights(hass, client, sent):
-    _, calls = await _setup(hass)
+    await _setup(hass)
     for entity_id in ALL:
         hass.states.async_set(entity_id, "unavailable")
     await hass.async_block_till_done()
@@ -199,7 +198,7 @@ async def test_renamed_member(hass, client, sent):
 
 
 async def test_counter_never_goes_back(hass, client, sent, hass_storage):
-    entry, _ = await _setup(hass)
+    await _setup(hass)
     await _call(hass, "turn_on")
     await _call(hass, "turn_off")
     await asyncio.sleep(0.1)

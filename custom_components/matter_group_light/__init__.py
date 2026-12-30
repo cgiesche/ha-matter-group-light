@@ -85,11 +85,11 @@ def group_of(entry: ConfigEntry) -> Group:
 async def async_setup_entry(hass: HomeAssistant, entry: GroupConfigEntry) -> bool:
     """Set up one group."""
     if (client := matter_client(hass)) is None:
-        raise ConfigEntryNotReady("The Matter integration is not running")
+        raise ConfigEntryNotReady(translation_domain=DOMAIN, translation_key="matter_not_running")
     members = load_members(entry.options[CONF_MEMBERS])
     entities = entities_of(hass, members)
     if not entities:
-        raise ConfigEntryNotReady("None of the lights exists in Home Assistant")
+        raise ConfigEntryNotReady(translation_domain=DOMAIN, translation_key="lights_missing")
 
     group = group_of(entry)
     interface = entry.options.get(CONF_INTERFACE, INTERFACE_AUTO)

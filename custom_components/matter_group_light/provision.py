@@ -176,7 +176,7 @@ async def _group_command(client: Any, node_id: int, endpoint: int, command: Any)
 async def _remove_key_set(client: Any, node_id: int, command: Any) -> None:
     try:
         await client.send_device_command(node_id, 0, command)
-    except Exception as err:  # noqa: BLE001
+    except Exception as err:
         text = str(err).lower().replace("_", " ")
         if "not found" not in text and "notfound" not in text and "0x8b" not in text and "code 139" not in text:
             raise

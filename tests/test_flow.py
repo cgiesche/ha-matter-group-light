@@ -2,6 +2,7 @@
 
 from homeassistant.data_entry_flow import FlowResultType as T
 from homeassistant.helpers import issue_registry as ir
+from pytest_homeassistant_custom_component.common import MockModule, mock_integration
 
 from custom_components.matter_group_light.const import DOMAIN
 from custom_components.matter_group_light.provision import device_name
@@ -182,9 +183,14 @@ async def test_delete_with_unreachable_light(hass, client, lights, sent):
 
 
 async def test_matter_missing(hass):
-    from pytest_homeassistant_custom_component.common import MockModule, mock_integration
-
     mock_integration(hass, MockModule("matter"))
     result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": "user"})
     assert result["type"] is T.ABORT
     assert result["reason"] == "matter_not_running"
+
+
+async def test_failure_reason_is_translated(hass, client, lights, sent):
+    hass.config.language = "de"
+    lights[1].online = False
+    result = await _start(hass, ALL)
+    assert result["description_placeholders"]["lights"] == "- l21: nicht erreichbar"

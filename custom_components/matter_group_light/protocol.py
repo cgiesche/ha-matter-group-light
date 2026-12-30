@@ -1,7 +1,7 @@
 """Builds encrypted Matter group messages.
 
-Taken unchanged from https://github.com/vissermatthijs/ha-matter-groupcast
-(MIT license, see LICENSE in this directory).
+Taken from https://github.com/vissermatthijs/ha-matter-groupcast
+(MIT license, see LICENSE.protocol in this directory). Only this note was added.
 
 Pure Python (standard library plus `cryptography`), no Home Assistant imports,
 so it can be tested on its own. Written against the Matter specification and

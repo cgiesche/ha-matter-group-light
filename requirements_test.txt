@@ -1,0 +1,7 @@
+# The plugin pins the Home Assistant version the tests run against.
+pytest-homeassistant-custom-component==0.13.375
+# As required by the Matter integration of that Home Assistant version.
+matter-python-client==1.4.0
+# As pinned by that Home Assistant version; the plugin does not pin it itself.
+habluetooth==7.1.2
+ruff==0.17.8

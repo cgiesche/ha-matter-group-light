@@ -27,6 +27,8 @@ from homeassistant.helpers.event import async_call_later, async_track_state_chan
 from . import GroupConfigEntry, protocol
 from .const import DOMAIN
 
+PARALLEL_UPDATES = 0
+
 _LOGGER = logging.getLogger(__name__)
 
 VERIFY_DELAY = 2.5
@@ -93,9 +95,7 @@ class MatterGroupLight(LightEntity):
 
     async def async_added_to_hass(self) -> None:
         """Follow the members."""
-        self.async_on_remove(
-            async_track_state_change_event(self.hass, self._members, self._async_member_changed)
-        )
+        self.async_on_remove(async_track_state_change_event(self.hass, self._members, self._async_member_changed))
         self._refresh()
 
     async def async_will_remove_from_hass(self) -> None:
