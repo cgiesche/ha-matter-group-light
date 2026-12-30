@@ -1,0 +1,59 @@
+{
+  "title": "Matter-Lichtgruppe",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Matter-Lichtgruppe anlegen",
+        "description": "Alle Leuchten der Gruppe schalten mit einem einzigen Funkbefehl, also gleichzeitig. Die Gruppe wird dafür in den Leuchten gespeichert.",
+        "data": { "name": "Name", "lights": "Leuchten" },
+        "data_description": { "lights": "Nur Leuchten, die über Matter eingebunden sind." }
+      },
+      "failed": {
+        "title": "Nicht alle Leuchten eingerichtet",
+        "description": "Diese Leuchten haben nicht mitgemacht:\n\n{lights}\n\nDu kannst trotzdem fortfahren. Diese Leuchten werden dann einzeln geschaltet, bis du die Gruppe erneut speicherst.",
+        "menu_options": { "retry": "Erneut versuchen", "finish": "Trotzdem fortfahren" }
+      }
+    },
+    "progress": { "provision": "Die Gruppe wird in {count} Leuchten gespeichert. Das dauert ein paar Sekunden." },
+    "error": {
+      "no_name": "Bitte einen Namen eingeben.",
+      "no_lights": "Bitte mindestens eine Leuchte auswählen.",
+      "not_matter": "Mindestens eine Auswahl ist keine Matter-Leuchte.",
+      "no_groups": "Mindestens eine Leuchte unterstützt keine Matter-Gruppen."
+    },
+    "abort": { "matter_not_running": "Die Matter-Integration läuft nicht." }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Matter-Lichtgruppe ändern",
+        "description": "Beim Speichern wird die Gruppe in allen Leuchten neu geschrieben. Das hilft auch, wenn eine Leuchte zurückgesetzt wurde.",
+        "data": { "lights": "Leuchten", "interface": "Netzwerkschnittstelle" },
+        "data_description": { "interface": "Nur ändern, wenn die Leuchten auf Gruppenbefehle nicht reagieren." }
+      },
+      "failed": {
+        "title": "Nicht alle Leuchten eingerichtet",
+        "description": "Diese Leuchten haben nicht mitgemacht:\n\n{lights}\n\nDu kannst trotzdem fortfahren. Diese Leuchten werden dann einzeln geschaltet, bis du die Gruppe erneut speicherst.",
+        "menu_options": { "retry": "Erneut versuchen", "finish": "Trotzdem fortfahren" }
+      }
+    },
+    "progress": { "provision": "Die Gruppe wird in {count} Leuchten gespeichert. Das dauert ein paar Sekunden." },
+    "error": {
+      "no_lights": "Bitte mindestens eine Leuchte auswählen.",
+      "not_matter": "Mindestens eine Auswahl ist keine Matter-Leuchte.",
+      "no_groups": "Mindestens eine Leuchte unterstützt keine Matter-Gruppen."
+    },
+    "abort": { "matter_not_running": "Die Matter-Integration läuft nicht." }
+  },
+  "selector": { "interface": { "options": { "auto": "Automatisch" } } },
+  "issues": {
+    "not_set_up": {
+      "title": "Lichtgruppe {name}: Leuchten nicht eingerichtet",
+      "description": "{count} Leuchte(n) der Gruppe „{name}“ kennen die Gruppe noch nicht und werden einzeln geschaltet. Öffne bei der Gruppe „Konfigurieren“ und speichere, sobald die Leuchten erreichbar sind."
+    },
+    "cleanup_failed": {
+      "title": "Lichtgruppe {name}: Reste in Leuchten",
+      "description": "Die Gruppe „{name}“ wurde gelöscht, ist aber in {count} nicht erreichbaren Leuchte(n) noch gespeichert. Das stört nicht, belegt dort aber einen der wenigen Gruppenplätze. Ein Zurücksetzen der Leuchte gibt ihn frei."
+    }
+  }
+}

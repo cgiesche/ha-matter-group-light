@@ -1,0 +1,59 @@
+{
+  "title": "Matter Group Light",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Create a Matter light group",
+        "description": "All lights in the group switch with a single radio command, so they change at the same time. The group is stored in the lights for this.",
+        "data": { "name": "Name", "lights": "Lights" },
+        "data_description": { "lights": "Only lights that are connected through Matter." }
+      },
+      "failed": {
+        "title": "Not all lights were set up",
+        "description": "These lights failed:\n\n{lights}\n\nYou can continue anyway. These lights are then switched one by one until you save the group again.",
+        "menu_options": { "retry": "Try again", "finish": "Continue anyway" }
+      }
+    },
+    "progress": { "provision": "Storing the group in {count} lights. This takes a few seconds." },
+    "error": {
+      "no_name": "Please enter a name.",
+      "no_lights": "Please choose at least one light.",
+      "not_matter": "At least one selection is not a Matter light.",
+      "no_groups": "At least one light does not support Matter groups."
+    },
+    "abort": { "matter_not_running": "The Matter integration is not running." }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Change the Matter light group",
+        "description": "Saving writes the group to all lights again. This also helps if a light was reset.",
+        "data": { "lights": "Lights", "interface": "Network interface" },
+        "data_description": { "interface": "Only change this if the lights do not react to group commands." }
+      },
+      "failed": {
+        "title": "Not all lights were set up",
+        "description": "These lights failed:\n\n{lights}\n\nYou can continue anyway. These lights are then switched one by one until you save the group again.",
+        "menu_options": { "retry": "Try again", "finish": "Continue anyway" }
+      }
+    },
+    "progress": { "provision": "Storing the group in {count} lights. This takes a few seconds." },
+    "error": {
+      "no_lights": "Please choose at least one light.",
+      "not_matter": "At least one selection is not a Matter light.",
+      "no_groups": "At least one light does not support Matter groups."
+    },
+    "abort": { "matter_not_running": "The Matter integration is not running." }
+  },
+  "selector": { "interface": { "options": { "auto": "Automatic" } } },
+  "issues": {
+    "not_set_up": {
+      "title": "Light group {name}: lights not set up",
+      "description": "{count} light(s) of the group \"{name}\" do not know the group yet and are switched one by one. Open \"Configure\" on the group and save once the lights are reachable."
+    },
+    "cleanup_failed": {
+      "title": "Light group {name}: leftovers in lights",
+      "description": "The group \"{name}\" was deleted but is still stored in {count} unreachable light(s). This does no harm, but it occupies one of their few group slots. Resetting the light frees it."
+    }
+  }
+}
